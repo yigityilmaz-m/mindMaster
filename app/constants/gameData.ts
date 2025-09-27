@@ -1,4 +1,4 @@
-import PatternGame from "../(tabs)/(games)/patternGame";
+import PatternGame from "../(game)/patternGame";
 import { GameDetailsType } from "./types";
 
 export const GameData: Record<string, GameDetailsType> = {

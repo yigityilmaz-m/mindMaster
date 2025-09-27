@@ -18,7 +18,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="(games)"
+        name="index"
         options={{
           title: "Games",
           tabBarIcon: ({ color }) => (

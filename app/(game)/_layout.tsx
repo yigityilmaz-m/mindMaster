@@ -7,26 +7,12 @@ export default function TabLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <Stack>
-      <Stack.Screen
-        name="index"
-        options={{
-          title: "Games",
-        }}
-      />
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="gameDetails" />
       <Stack.Screen
         name="patternGame"
         options={{
           title: "Pattern Game",
-        }}
-      />
-      <Stack.Screen
-        name="gameDetails"
-        options={{
-          title: "",
-          headerTintColor: "#fff",
-          headerBackButtonDisplayMode: "minimal",
-          headerTransparent: true,
         }}
       />
     </Stack>

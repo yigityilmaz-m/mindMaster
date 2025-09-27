@@ -8,9 +8,9 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import Timer from "../../components/timer";
-import { Difficulty } from "../../constants/types";
-import { usePatternGame } from "../../hooks/usePatternGame";
+import Timer from "../components/timer";
+import { Difficulty } from "../constants/types";
+import { usePatternGame } from "../hooks/usePatternGame";
 
 const { width } = Dimensions.get("window");
 const BUTTON_MARGIN = 5;
