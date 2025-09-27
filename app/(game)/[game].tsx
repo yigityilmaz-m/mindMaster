@@ -4,7 +4,9 @@ import { useEffect } from "react";
 import { StyleSheet } from "react-native";
 
 export default function GameScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<{
+    id: string;
+  }>();
   const router = useRouter();
 
   const gameData = id ? GameData[id as keyof typeof GameData] : null;
