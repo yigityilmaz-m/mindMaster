@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { Button, Platform, StyleSheet } from "react-native";
 
-import { GamesDetails } from "@/app/constants/games";
+import { GameData } from "@/app/constants/gameData";
 import { HelloWave } from "@/components/hello-wave";
 import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { ThemedText } from "@/components/themed-text";
@@ -28,7 +28,9 @@ export default function HomeScreen() {
           onPress={() =>
             router.push({
               pathname: "/(tabs)/(games)/gameDetails",
-              params: GamesDetails.patternGame,
+              params: {
+                id: GameData.patternGame.id,
+              },
             })
           }
         />

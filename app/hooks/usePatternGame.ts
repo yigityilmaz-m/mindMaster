@@ -8,16 +8,21 @@ const DIFFICULTY_LEVELS: GameConfig = {
   hard: { memorizeTime: 3, gameTime: 6, gridSize: { x: 4, y: 4 } },
 };
 
-export const usePatternGame = () => {
+export const usePatternGame = (
+  gameLevel: number,
+  gameDifficulty?: Difficulty
+) => {
   const [grid, setGrid] = useState<boolean[]>([]);
   const [pattern, setPattern] = useState<number[]>([]);
   const [gameState, setGameState] = useState<GameState>("memorize");
   const [score, setScore] = useState<number>(0);
-  const [level, setLevel] = useState<number>(1);
+  const [level, setLevel] = useState<number>(gameLevel);
   const [memoTime, setMemoTime] = useState<number>(3);
   const [gameTime, setGameTime] = useState<number>(10);
 
-  const [difficulty, setDifficulty] = useState<Difficulty>("medium");
+  const [difficulty, setDifficulty] = useState<Difficulty>(
+    gameDifficulty ? gameDifficulty : "easy"
+  );
 
   const currentDifficulty = DIFFICULTY_LEVELS[difficulty];
   const gridSize = currentDifficulty.gridSize;

@@ -18,11 +18,13 @@ const BUTTON_MARGIN = 5;
 interface PatternGameProps {
   onGameOver?: (score: number, level: number) => void;
   onLevelComplete?: (score: number, level: number) => void;
+  gameDifficulty?: Difficulty;
 }
 
 export const PatternGame: React.FC<PatternGameProps> = ({
   onGameOver,
   onLevelComplete,
+  gameDifficulty,
 }) => {
   const {
     grid,
@@ -38,7 +40,7 @@ export const PatternGame: React.FC<PatternGameProps> = ({
     setDifficulty,
     handleButtonPress,
     resetGame,
-  } = usePatternGame();
+  } = usePatternGame(4, gameDifficulty);
 
   const buttonSize = (width - 80) / gridSize.x;
   const [buttonScale] = React.useState<Animated.Value>(new Animated.Value(1));
@@ -92,30 +94,6 @@ export const PatternGame: React.FC<PatternGameProps> = ({
     );
   };
 
-  const renderDifficultySelector = (): JSX.Element => (
-    <View style={styles.difficultyContainer}>
-      {(["easy", "medium", "hard"] as Difficulty[]).map((diff: Difficulty) => (
-        <TouchableOpacity
-          key={diff}
-          style={[
-            styles.difficultyButton,
-            difficulty === diff && styles.difficultyButtonActive,
-          ]}
-          onPress={() => setDifficulty(diff)}
-        >
-          <Text
-            style={[
-              styles.difficultyText,
-              difficulty === diff && styles.difficultyTextActive,
-            ]}
-          >
-            {diff}
-          </Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  );
-
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -123,7 +101,6 @@ export const PatternGame: React.FC<PatternGameProps> = ({
         <Text style={styles.info}>
           Level: {level} | Score: {score}
         </Text>
-        {renderDifficultySelector()}
 
         {gameState !== "gameOver" && (
           <Timer
@@ -181,27 +158,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 10,
   },
-  difficultyContainer: {
-    flexDirection: "row",
-    marginBottom: 10,
-  },
-  difficultyButton: {
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    marginHorizontal: 5,
-    borderRadius: 15,
-    backgroundColor: "#e0e0e0",
-  },
-  difficultyButtonActive: {
-    backgroundColor: "#2196F3",
-  },
-  difficultyText: {
-    color: "#666",
-    fontWeight: "bold",
-  },
-  difficultyTextActive: {
-    color: "white",
-  },
+
   timer: {
     fontSize: 16,
     textAlign: "center",

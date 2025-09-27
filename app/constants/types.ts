@@ -21,3 +21,12 @@ export type GameStats = {
   level: number;
   timeLeft: number;
 };
+
+export type GameDetailsType = {
+  id: string;
+  name: string;
+  component: React.FC;
+  description: string;
+  levelsToBeat: string;
+  benefits?: string[];
+};

@@ -1,15 +1,19 @@
 import { Image } from "expo-image";
-import { Button, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
-import { GameDetailsType } from "@/app/constants/games";
-import { HelloWave } from "@/components/hello-wave";
+import { DifficultySelector } from "@/app/components/difficultySelector";
+import { GameData } from "@/app/constants/gameData";
+import { Difficulty } from "@/app/constants/types";
 import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useState } from "react";
 
 export default function GameDetails() {
-  const gameDetails: GameDetailsType = useLocalSearchParams<GameDetailsType>();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const gameData = id ? GameData[id as keyof typeof GameData] : null;
+  const [difficulty, setDifficulty] = useState<Difficulty>("easy");
 
   return (
     <ParallaxScrollView
@@ -21,22 +25,24 @@ export default function GameDetails() {
         />
       }
     >
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">{gameDetails.name}</ThemedText>
+      <ThemedView style={[styles.titleContainer]}>
+        <ThemedText type="title">{gameData?.name}</ThemedText>
+      </ThemedView>
+      <DifficultySelector
+        difficulty={difficulty}
+        setDifficulty={setDifficulty}
+      ></DifficultySelector>
 
-        <HelloWave />
-      </ThemedView>
       <ThemedView>
-        <Button
-          title="Go to About"
-          onPress={() =>
-            router.push({
-              pathname: "/(tabs)/(games)/[game]",
-              params: { game: gameDetails.name },
-            })
-          }
-        />
+        <ThemedText type="subtitle">Benefits</ThemedText>
       </ThemedView>
+      {gameData?.benefits?.map((benefit, index) => {
+        return (
+          <ThemedView style={styles.benefitCard} key={index}>
+            <ThemedText type="default">{benefit}</ThemedText>
+          </ThemedView>
+        );
+      })}
     </ParallaxScrollView>
   );
 }
@@ -46,6 +52,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
+    alignSelf: "center",
   },
   stepContainer: {
     gap: 8,
@@ -61,5 +68,12 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     position: "absolute",
+  },
+  benefitCard: {
+    borderWidth: 1,
+    padding: 5,
+    paddingLeft: 10,
+    borderColor: "#084a86",
+    borderRadius: 10,
   },
 });
