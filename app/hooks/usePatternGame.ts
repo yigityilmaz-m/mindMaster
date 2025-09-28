@@ -1,28 +1,26 @@
 // hooks/usePatternGame.ts
 import { useCallback, useEffect, useState } from "react";
-import { Difficulty, GameConfig, GameState } from "../constants/types";
+import { GameConfig, GameState } from "../constants/types";
+import { useGameStore } from "../store/useGameStore";
 
 const DIFFICULTY_LEVELS: GameConfig = {
   easy: { memorizeTime: 3, gameTime: 10, gridSize: { x: 3, y: 3 } },
   medium: { memorizeTime: 3, gameTime: 8, gridSize: { x: 3, y: 4 } },
   hard: { memorizeTime: 3, gameTime: 6, gridSize: { x: 4, y: 4 } },
 };
-
-export const usePatternGame = (
-  gameLevel: number,
-  gameDifficulty?: Difficulty
-) => {
+interface PatternGameProps {
+  onGameOver?: (score: number, level: number) => void;
+  onLevelComplete?: (score: number, level: number) => void;
+}
+export const usePatternGame = () => {
   const [grid, setGrid] = useState<boolean[]>([]);
   const [pattern, setPattern] = useState<number[]>([]);
   const [gameState, setGameState] = useState<GameState>("memorize");
   const [score, setScore] = useState<number>(0);
-  const [level, setLevel] = useState<number>(gameLevel);
   const [memoTime, setMemoTime] = useState<number>(3);
   const [gameTime, setGameTime] = useState<number>(10);
 
-  const [difficulty, setDifficulty] = useState<Difficulty>(
-    gameDifficulty ? gameDifficulty : "easy"
-  );
+  const { difficulty, level, increaseLevel } = useGameStore();
 
   const currentDifficulty = DIFFICULTY_LEVELS[difficulty];
   const gridSize = currentDifficulty.gridSize;
@@ -97,7 +95,7 @@ export const usePatternGame = (
         if (foundCount === pattern.length) {
           const newScore = score + level * 10;
           setScore(newScore);
-          setLevel(level + 1);
+          increaseLevel(1);
         }
       } else {
         setGameState("gameOver");
@@ -108,7 +106,7 @@ export const usePatternGame = (
 
   const resetGame = useCallback((): void => {
     setScore(0);
-    setLevel(1);
+    increaseLevel(0);
     startGame();
   }, [startGame]);
 
@@ -141,12 +139,11 @@ export const usePatternGame = (
     gameState,
     score,
     level,
+    difficulty,
     memoTime,
     gameTime,
-    difficulty,
     currentDifficulty,
     gridSize,
-    setDifficulty,
     handleButtonPress,
     resetGame,
     startGame,

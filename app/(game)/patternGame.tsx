@@ -9,41 +9,30 @@ import {
   View,
 } from "react-native";
 import Timer from "../components/timer";
-import { Difficulty } from "../constants/types";
+import { GameData } from "../constants/gameData";
 import { usePatternGame } from "../hooks/usePatternGame";
 
 const { width } = Dimensions.get("window");
 const BUTTON_MARGIN = 5;
 
-interface PatternGameProps {
-  onGameOver?: (score: number, level: number) => void;
-  onLevelComplete?: (score: number, level: number) => void;
-  gameDifficulty?: Difficulty;
-}
-
-export const PatternGame: React.FC<PatternGameProps> = ({
-  onGameOver,
-  onLevelComplete,
-  gameDifficulty,
-}) => {
+export const PatternGame: React.FC = () => {
   const {
     grid,
-    pattern,
     gameState,
     score,
     level,
+    difficulty,
     memoTime,
     gameTime,
-    difficulty,
     currentDifficulty,
     gridSize,
-    setDifficulty,
     handleButtonPress,
     resetGame,
-  } = usePatternGame(4, gameDifficulty);
+  } = usePatternGame();
 
   const buttonSize = (width - 80) / gridSize.x;
   const [buttonScale] = React.useState<Animated.Value>(new Animated.Value(1));
+  const Game = GameData.patternGame;
 
   const animateButton = (): void => {
     Animated.sequence([
@@ -97,10 +86,18 @@ export const PatternGame: React.FC<PatternGameProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Pattern Memory Game</Text>
-        <Text style={styles.info}>
-          Level: {level} | Score: {score}
-        </Text>
+        <Text style={styles.title}>{Game.name}</Text>
+        <View style={styles.info}>
+          <View style={styles.infoCard}>
+            <Text style={styles.infoText}>{difficulty}</Text>
+          </View>
+          <View style={styles.infoCard}>
+            <Text style={styles.infoText}>Level {level}</Text>
+          </View>
+          <View style={styles.infoCard}>
+            <Text style={styles.infoText}>Score {score}</Text>
+          </View>
+        </View>
 
         {gameState !== "gameOver" && (
           <Timer
@@ -145,19 +142,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   header: {
+    backgroundColor: "red",
     alignItems: "center",
-    marginBottom: 30,
+    marginBottom: 40,
     width: "100%",
   },
   title: {
     fontSize: 24,
     fontWeight: "bold",
-    marginBottom: 10,
+    marginVertical: 20,
   },
   info: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-around",
     fontSize: 18,
     marginBottom: 10,
   },
+  infoCard: {
+    backgroundColor: "#555555",
+    padding: 15,
+    paddingVertical: 5,
+    borderRadius: 30,
+  },
+  infoText: { textTransform: "capitalize", color: "white" },
 
   timer: {
     fontSize: 16,
@@ -170,7 +179,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "center",
-    marginBottom: 30,
+    marginBottom: 100,
   },
   button: {
     borderRadius: 10,
@@ -181,6 +190,7 @@ const styles = StyleSheet.create({
     borderColor: "#333",
   },
   controls: {
+    marginBottom: 40,
     alignItems: "center",
   },
   buttonControl: {

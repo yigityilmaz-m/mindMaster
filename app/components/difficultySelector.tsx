@@ -2,16 +2,12 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { Difficulty } from "../constants/types";
-interface ChildProps {
-  difficulty: Difficulty;
-  setDifficulty: React.Dispatch<React.SetStateAction<Difficulty>>;
-}
+import { useGameStore } from "../store/useGameStore";
 
-export const DifficultySelector: React.FC<ChildProps> = ({
-  difficulty,
-  setDifficulty,
-}) => {
+export const DifficultySelector: React.FC = () => {
+  const { difficulty, changeDifficulty } = useGameStore();
   const styles = conditionalStyle(difficulty);
+
   return (
     <>
       <ThemedText type="subtitle">Select Difficulty</ThemedText>
@@ -24,7 +20,7 @@ export const DifficultySelector: React.FC<ChildProps> = ({
                 styles.difficultyButton,
                 difficulty === diff && styles.difficultyButtonActive,
               ]}
-              onPress={() => setDifficulty(diff)}
+              onPress={() => changeDifficulty(diff)}
             >
               <Text
                 style={[

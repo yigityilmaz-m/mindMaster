@@ -13,6 +13,7 @@ export const GameData: Record<string, GameDetailsType> = {
       "Increases focus duration",
       "Improves cognitive speed",
     ],
+    isActive: true,
   },
   pathFinder: {
     id: "pathFinder",
@@ -22,5 +23,6 @@ export const GameData: Record<string, GameDetailsType> = {
       return null;
     },
     description: "Find the Path",
+    isActive: false,
   },
 };

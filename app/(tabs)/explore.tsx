@@ -19,9 +19,21 @@ import {
 const { width } = Dimensions.get("window");
 
 const DIFFICULTY_LEVELS: Record<Difficulty, DifficultySettings> = {
-  easy: { memorizeTime: 3, gridSize: { x: 3, y: 3 } },
-  medium: { memorizeTime: 3, gridSize: { x: 3, y: 4 } },
-  hard: { memorizeTime: 3, gridSize: { x: 4, y: 4 } },
+  easy: {
+    memorizeTime: 3,
+    gridSize: { x: 3, y: 3 },
+    gameTime: 0,
+  },
+  medium: {
+    memorizeTime: 3,
+    gridSize: { x: 3, y: 4 },
+    gameTime: 0,
+  },
+  hard: {
+    memorizeTime: 3,
+    gridSize: { x: 4, y: 4 },
+    gameTime: 0,
+  },
 };
 
 const BUTTON_MARGIN = 5;

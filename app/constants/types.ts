@@ -29,4 +29,5 @@ export type GameDetailsType = {
   description: string;
   levelsToBeat: string;
   benefits?: string[];
+  isActive: boolean;
 };

@@ -1,15 +1,13 @@
 import { Image } from "expo-image";
-import { Button, Platform, StyleSheet } from "react-native";
+import { FlatList, StyleSheet } from "react-native";
 
 import { GameData } from "@/app/constants/gameData";
-import { HelloWave } from "@/components/hello-wave";
 import ParallaxScrollView from "@/components/parallax-scroll-view";
-import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { Link, useRouter } from "expo-router";
+import GameCard from "../components/gameCard";
 
 export default function HomeScreen() {
-  const router = useRouter();
+  const gameKeys = Object.keys(GameData);
 
   return (
     <ParallaxScrollView
@@ -22,47 +20,29 @@ export default function HomeScreen() {
       }
     >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <Button
-          title="Pattern Game"
-          onPress={() =>
-            router.push({
-              pathname: "/(game)/gameDetails",
-              params: {
-                id: GameData.patternGame.id,
-              },
-            })
-          }
+        <FlatList
+          data={gameKeys}
+          renderItem={({ item }) => {
+            const game = GameData[item];
+            return <GameCard game={game}></GameCard>;
+          }}
+          numColumns={2}
+          keyExtractor={(item) => {
+            return item;
+          }}
+          scrollEnabled={false}
         />
-        <Link href="/modal" style={styles.link}>
-          Open modal
-        </Link>
-
-        <HelloWave />
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit{" "}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText>{" "}
-          to see changes. Press{" "}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: "cmd + d",
-              android: "cmd + m",
-              web: "F12",
-            })}
-          </ThemedText>{" "}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
+      <ThemedView style={styles.stepContainer}></ThemedView>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   titleContainer: {
+    flex: 1,
     flexDirection: "row",
+    justifyContent: "space-around",
     alignItems: "center",
     gap: 8,
   },

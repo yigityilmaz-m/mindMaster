@@ -13,7 +13,6 @@ export default function GameScreen() {
 
   useEffect(() => {
     if (!gameData) {
-      console.log("first");
       router.back();
     }
   }, [id, gameData]);

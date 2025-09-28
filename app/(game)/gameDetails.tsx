@@ -30,10 +30,7 @@ export default function GameDetails() {
         <ThemedView style={[styles.titleContainer]}>
           <ThemedText type="title">{gameData?.name}</ThemedText>
         </ThemedView>
-        <DifficultySelector
-          difficulty={difficulty}
-          setDifficulty={setDifficulty}
-        ></DifficultySelector>
+        <DifficultySelector />
         <ThemedView>
           <ThemedText type="subtitle">Benefits</ThemedText>
         </ThemedView>
