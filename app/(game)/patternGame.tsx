@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import GameMenu from "../components/gameMenu";
 import Timer from "../components/timer";
 import { GameData } from "../constants/gameData";
 import { usePatternGame } from "../hooks/usePatternGame";
@@ -26,8 +27,10 @@ export const PatternGame: React.FC = () => {
     gameTime,
     currentDifficulty,
     gridSize,
+    setGameState,
     handleButtonPress,
     resetGame,
+    startGame,
   } = usePatternGame();
 
   const buttonSize = (width - 80) / gridSize.x;
@@ -99,7 +102,7 @@ export const PatternGame: React.FC = () => {
           </View>
         </View>
 
-        {gameState !== "gameOver" && (
+        {gameState !== "game Over" && (
           <Timer
             totalTime={
               gameState === "memorize"
@@ -125,11 +128,12 @@ export const PatternGame: React.FC = () => {
           .map((_, index) => renderButton(index))}
       </View>
 
-      <View style={styles.controls}>
-        <TouchableOpacity style={styles.buttonControl} onPress={resetGame}>
-          <Text style={styles.buttonText}>Restart</Text>
-        </TouchableOpacity>
-      </View>
+      <GameMenu
+        gameState={gameState}
+        setGameState={setGameState}
+        score={score}
+        startGame={startGame}
+      ></GameMenu>
     </View>
   );
 };
@@ -137,12 +141,11 @@ export const PatternGame: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#617bb8",
     paddingTop: 50,
     alignItems: "center",
   },
   header: {
-    backgroundColor: "red",
     alignItems: "center",
     marginBottom: 40,
     width: "100%",
@@ -150,6 +153,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: "bold",
+    color: "#fff",
     marginVertical: 20,
   },
   info: {

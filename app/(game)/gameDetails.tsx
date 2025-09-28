@@ -3,17 +3,15 @@ import { StyleSheet, TouchableOpacity } from "react-native";
 
 import { DifficultySelector } from "@/app/components/difficultySelector";
 import { GameData } from "@/app/constants/gameData";
-import { Difficulty } from "@/app/constants/types";
 import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import BackButton from "../components/backButton";
 
 export default function GameDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const gameData = id ? GameData[id as keyof typeof GameData] : null;
-  const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const router = useRouter();
 
   return (
@@ -58,6 +56,7 @@ export default function GameDetails() {
           </ThemedText>
         </TouchableOpacity>
       </ThemedView>
+      <BackButton></BackButton>
     </>
   );
 }

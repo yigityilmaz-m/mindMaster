@@ -3,6 +3,7 @@ import { FlatList, StyleSheet } from "react-native";
 
 import { GameData } from "@/app/constants/gameData";
 import ParallaxScrollView from "@/components/parallax-scroll-view";
+import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import GameCard from "../components/gameCard";
 
@@ -18,7 +19,11 @@ export default function HomeScreen() {
           style={styles.reactLogo}
         />
       }
+      headerHeigth={100}
     >
+      <ThemedText type="title" style={{ alignSelf: "center" }}>
+        Games
+      </ThemedText>
       <ThemedView style={styles.titleContainer}>
         <FlatList
           data={gameKeys}

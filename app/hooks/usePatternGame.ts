@@ -59,6 +59,7 @@ export const usePatternGame = () => {
   const startGame = useCallback((): void => {
     const newGrid = initializeGrid();
     const newPattern = generatePattern(level);
+    setScore(0);
     setPattern(newPattern);
     setGameState("memorize");
     setMemoTime(currentDifficulty.memorizeTime);
@@ -91,14 +92,13 @@ export const usePatternGame = () => {
         const foundCount = newGrid.filter(
           (cell, idx) => pattern.includes(idx) && cell
         ).length;
-
+        const newScore = score + level * 10 + 100;
+        setScore(newScore);
         if (foundCount === pattern.length) {
-          const newScore = score + level * 10;
-          setScore(newScore);
-          increaseLevel(1);
+          setGameState("afterMath");
         }
       } else {
-        setGameState("gameOver");
+        setGameState("game Over");
       }
     },
     [gameState, pattern, grid, score, level]
@@ -125,7 +125,7 @@ export const usePatternGame = () => {
       }, 1000);
       return () => clearTimeout(gameTimer);
     } else if (gameState === "recall" && gameTime === 0) {
-      setGameState("gameOver");
+      setGameState("game Over");
     }
   }, [gameState, memoTime, gameTime, gridSize]);
 
@@ -144,6 +144,7 @@ export const usePatternGame = () => {
     gameTime,
     currentDifficulty,
     gridSize,
+    setGameState,
     handleButtonPress,
     resetGame,
     startGame,

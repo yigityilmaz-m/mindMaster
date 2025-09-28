@@ -1,5 +1,10 @@
 // types.ts
-export type GameState = "memorize" | "recall" | "gameOver";
+export type GameState =
+  | "memorize"
+  | "recall"
+  | "pause"
+  | "afterMath"
+  | "game Over";
 
 export type Difficulty = "easy" | "medium" | "hard";
 

@@ -23,10 +23,8 @@ export default function RootLayout() {
         <Stack.Screen
           name="(game)"
           options={{
-            title: "",
-            headerTintColor: "#fff",
-            headerBackButtonDisplayMode: "minimal",
-            headerTransparent: true,
+            headerShown: false,
+            gestureEnabled: false,
           }}
         />
       </Stack>

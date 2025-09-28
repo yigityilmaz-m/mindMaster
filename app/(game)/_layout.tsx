@@ -13,6 +13,7 @@ export default function TabLayout() {
         name="patternGame"
         options={{
           title: "Pattern Game",
+          gestureEnabled: false,
         }}
       />
     </Stack>

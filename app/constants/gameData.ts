@@ -5,7 +5,7 @@ export const GameData: Record<string, GameDetailsType> = {
   patternGame: {
     id: "patternGame",
     name: "Pattern Game",
-    levelsToBeat: "30",
+    levelsToBeat: "400",
     component: PatternGame,
     description: "Match the patterns",
     benefits: [
